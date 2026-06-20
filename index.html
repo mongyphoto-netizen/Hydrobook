@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อุทกวิทยากับการพัฒนาที่ยั่งยืน | Hydrology and Sustainable Development</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        sarabun: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0F766E', // Tailwind Teal-600
+                        secondary: '#0369A1', // Tailwind Sky-700
+                        accent: '#0284C7', // Tailwind Sky-600
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.85), rgba(3, 105, 161, 0.85)), url('https://images.unsplash.com/photo-1468276311594-df7cb65d8df6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-primary selection:text-white">
+
+    <!-- 1. Header & Hero Section -->
+    <header class="hero-bg text-white min-h-[90vh] flex flex-col justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        
+        <nav class="absolute top-0 w-full p-6 z-10 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-water"></i> HydroBook
+            </div>
+            <div class="hidden md:flex gap-6 font-medium">
+                <a href="#overview" class="hover:text-teal-200 transition">ภาพรวมหนังสือ</a>
+                <a href="#chapters" class="hover:text-teal-200 transition">เนื้อหา 8 บท</a>
+                <a href="#author" class="hover:text-teal-200 transition">ผู้เขียน</a>
+            </div>
+        </nav>
+
+        <div class="container mx-auto px-6 relative z-10 text-center max-w-5xl mt-20">
+            <span class="inline-block py-1 px-3 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 text-sm font-semibold mb-6 animate-pulse">
+                หนังสือวิชาการและงานวิจัย
+            </span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight drop-shadow-lg">
+                อุทกวิทยา<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-sky-300">กับการพัฒนาที่ยั่งยืน</span>
+            </h1>
+            <p class="text-lg md:text-2xl mb-12 text-gray-100 font-light drop-shadow-md max-w-3xl mx-auto font-sarabun">
+                เจาะลึกความสัมพันธ์ระหว่างน้ำกับชีวิต ชุมชน ภัยพิบัติ และการพัฒนาอย่างเป็นระบบ ผ่านองค์ความรู้ทางวิทยาศาสตร์ที่เข้าถึงได้จริง เพื่อร่วมสร้างอนาคตที่ยั่งยืน
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#" class="px-8 py-4 bg-white text-primary rounded-full font-bold text-lg hover:bg-gray-100 transition shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] transform hover:-translate-y-1">
+                    <i class="fa-solid fa-download mr-2"></i> ดาวน์โหลดสารบัญ/เล่มเต็ม
+                </a>
+                <a href="#chapters" class="px-8 py-4 bg-transparent border-2 border-white text-white rounded-full font-bold text-lg hover:bg-white/10 transition transform hover:-translate-y-1">
+                    <i class="fa-solid fa-book-open mr-2"></i> ดูรายชื่อบทเรียน
+                </a>
+            </div>
+        </div>
+        
+        <!-- Decorative Wave Divider -->
+        <div class="absolute bottom-0 w-full overflow-hidden leading-[0]">
+            <svg class="relative block w-[calc(100%+1.3px)] h-[50px] md:h-[100px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118,137.65,130.4,209.62,119.5,248.8,113.61,287.67,99.9,321.39,56.44Z" class="fill-gray-50"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- 2. Book Overview / Abstract -->
+    <section id="overview" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">ภาพรวมของหนังสือ</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-gray-600 font-sarabun text-lg leading-relaxed">
+                    <p>
+                        <strong class="text-primary font-bold">น้ำเป็นทรัพยากรธรรมชาติที่มีความสำคัญอย่างยิ่ง</strong> ต่อการดำรงชีวิตของมนุษย์ ระบบนิเวศ และชุมชน ในช่วงหลายปีที่ผ่านมา ปัญหาที่เกี่ยวข้องกับน้ำมีความซับซ้อนและรุนแรงมากขึ้น ไม่ว่าจะเป็นน้ำท่วมฉับพลัน ภัยแล้ง หรือความแปรปรวนของภูมิอากาศ
+                    </p>
+                    <p>
+                        หนังสือ <strong>"อุทกวิทยากับการพัฒนาที่ยั่งยืน"</strong> จัดทำขึ้นเพื่อรวบรวม กลั่นกรอง และเรียบเรียงองค์ความรู้จากประสบการณ์การลงพื้นที่จริง โดยตั้งใจถ่ายทอดความรู้ด้านอุทกวิทยาที่ดูซับซ้อน ให้เข้าใจได้ง่ายขึ้น
+                    </p>
+                    <p>
+                        เป้าหมายสำคัญมิใช่มุ่งให้ผู้อ่านจดจำหลักการเท่านั้น แต่เพื่อให้มองเห็น <span class="text-secondary font-semibold">ความสัมพันธ์ระหว่างน้ำกับชีวิต ชุมชน ภัยพิบัติ และการพัฒนาอย่างเป็นระบบ</span> เพื่อให้คนรุ่นใหม่สามารถนำไปปรับใช้ในวิถีชีวิตและการพัฒนาท้องถิ่นได้อย่างยั่งยืน
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                        <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-full flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-cloud-rain"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-2">เข้าใจวัฏจักรน้ำ</h3>
+                        <p class="text-sm text-gray-500">ปูพื้นฐานอุทกวิทยาและการเปลี่ยนแปลงของฝน น้ำท่า และน้ำใต้ดิน</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                        <div class="w-12 h-12 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-house-flood-water"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-2">รับมือภัยพิบัติ</h3>
+                        <p class="text-sm text-gray-500">ถอดบทเรียนน้ำท่วมและภัยแล้ง เพื่อเตรียมพร้อมและลดความเสี่ยง</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                        <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-2">ชุมชนจัดการน้ำ</h3>
+                        <p class="text-sm text-gray-500">เชื่อมโยงภูมิปัญญาท้องถิ่นกับการจัดการทรัพยากรน้ำร่วมกัน</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-2">การพัฒนาที่ยั่งยืน</h3>
+                        <p class="text-sm text-gray-500">บูรณาการเป้าหมาย SDG 6 และแนวคิด BCG สู่การปฏิบัติจริง</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Chapter Navigator & Preview -->
+    <section id="chapters" class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="text-center mb-16">
+                <span class="text-secondary font-semibold tracking-wider uppercase text-sm">สารบัญเนื้อหา</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-4">เจาะลึก 8 บทเรียนสำคัญ</h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Chapter 1 -->
+                <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 card-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-teal-100 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <span class="text-teal-600 font-bold text-4xl opacity-40 block mb-2">01</span>
+                        <h3 class="font-bold text-xl text-gray-800 mb-3">น้ำคือชีวิต</h3>
+                        <p class="text-gray-600 text-sm mb-4 font-sarabun">น้ำเป็นทรัพยากรธรรมชาติที่มีคุณค่าต่อทั้งมนุษย์ สิ่งมีชีวิต และสิ่งแวดล้อม เป็นปัจจัยพื้นฐานและรากฐานของการดำรงอยู่ของสังคมไทย</p>
+                        <ul class="text-xs text-gray-500 space-y-2">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> วัฏจักรน้ำและกระบวนการอุทกวิทยา</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> ความผูกพันของน้ำกับวิถีชีวิตชาวไทย</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> ความท้าทายปัจจุบันเรื่องทรัพยากรน้ำ</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Chapter 2 -->
+                <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 card-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-sky-100 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <span class="text-sky-600 font-bold text-4xl opacity-40 block mb-2">02</span>
+                        <h3 class="font-bold text-xl text-gray-800 mb-3">เข้าใจอุทกวิทยาเบื้องต้น</h3>
+                        <p class="text-gray-600 text-sm mb-4 font-sarabun">ศึกษาการเกิด การเคลื่อนที่ และการกระจายตัวของน้ำ เพื่อใช้ประโยชน์และอนุรักษ์ทรัพยากรน้ำอย่างสมดุลและยั่งยืน</p>
+                        <ul class="text-xs text-gray-500 space-y-2">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> ปัจจัยของฝน น้ำท่า และการไหลบ่า</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> ความสำคัญของน้ำใต้ดินและการซึม</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> สมการอุทกวิทยาและการคำนวณเบื้องต้น</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Chapter 3 -->
+                <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 card-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-blue-100 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <span class="text-blue-600 font-bold text-4xl opacity-40 block mb-2">03</span>
+                        <h3 class="font-bold text-xl text-gray-800 mb-3">น้ำท่วมกับชีวิตคนไทย</h3>
+                        <p class="text-gray-600 text-sm mb-4 font-sarabun">วิเคราะห์ปัญหาน้ำท่วมซึ่งเป็นภัยพิบัติที่ส่งผลกระทบต่อเศรษฐกิจและสังคมอย่างต่อเนื่อง จากปัจจัยธรรมชาติและมนุษย์</p>
+                        <ul class="text-xs text-gray-500 space-y-2">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> ประเภทและปัจจัยที่ก่อให้เกิดน้ำท่วม</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> บทเรียนจากมหาอุทกภัยปี พ.ศ. 2554</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> ความเสี่ยงน้ำท่วมภายใต้การเปลี่ยนแปลงสภาพภูมิอากาศ</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Chapter 4 -->
+                <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 card-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-orange-100 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <span class="text-orange-500 font-bold text-4xl opacity-40 block mb-2">04</span>
+                        <h3 class="font-bold text-xl text-gray-800 mb-3">น้ำแล้งและการเปลี่ยนแปลงภูมิอากาศ</h3>
+                        <p class="text-gray-600 text-sm mb-4 font-sarabun">ศึกษาปัญหาภัยแล้งที่ทวีความรุนแรงจากการแปรปรวนของภูมิอากาศ ส่งผลโดยตรงต่อการเกษตรและความมั่นคงทางอาหาร</p>
+                        <ul class="text-xs text-gray-500 space-y-2">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> ปรากฏการณ์เอลนีโญและลานีญา</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> การวิเคราะห์ความเสี่ยงภัยแล้งด้วยดัชนี SPI</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> การประยุกต์ใช้กรอบแนวคิด 2P2R เพื่อรับมือภัยแล้ง</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Chapter 5 -->
+                <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 card-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-indigo-100 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <span class="text-indigo-600 font-bold text-4xl opacity-40 block mb-2">05</span>
+                        <h3 class="font-bold text-xl text-gray-800 mb-3">สารสนเทศและแบบจำลองอย่างง่าย</h3>
+                        <p class="text-gray-600 text-sm mb-4 font-sarabun">การนำเทคโนโลยีและข้อมูลภูมิสารสนเทศมาประยุกต์ใช้ในการติดตามสถานการณ์น้ำและวิเคราะห์ความเสี่ยงภัยพิบัติ</p>
+                        <ul class="text-xs text-gray-500 space-y-2">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> การใช้ข้อมูลเชิงพื้นที่และแผนที่ GIS</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> ระบบติดตามสถานการณ์น้ำแบบเรียลไทม์</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> การจำลองพื้นที่น้ำท่วมด้วย Fast Flood Model</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Chapter 6 -->
+                <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 card-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-green-100 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <span class="text-green-600 font-bold text-4xl opacity-40 block mb-2">06</span>
+                        <h3 class="font-bold text-xl text-gray-800 mb-3">น้ำกับการพัฒนาที่ยั่งยืน</h3>
+                        <p class="text-gray-600 text-sm mb-4 font-sarabun">เชื่อมโยงการจัดการทรัพยากรน้ำเข้ากับเป้าหมายระดับสากล เพื่อสร้างความมั่นคงทางน้ำและคุณภาพชีวิตที่ดี</p>
+                        <ul class="text-xs text-gray-500 space-y-2">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> การขับเคลื่อนเป้าหมาย SDG 6 น้ำสะอาดและสุขาภิบาล</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> ความเชื่อมโยงกับการพัฒนาเศรษฐกิจ BCG</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> การใช้ธรรมชาติเป็นฐาน (Nature-based Solutions)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Chapter 7 -->
+                <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 card-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-emerald-100 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <span class="text-emerald-600 font-bold text-4xl opacity-40 block mb-2">07</span>
+                        <h3 class="font-bold text-xl text-gray-800 mb-3">การจัดการน้ำโดยชุมชนและท้องถิ่น</h3>
+                        <p class="text-gray-600 text-sm mb-4 font-sarabun">การผสานภูมิปัญญาท้องถิ่นร่วมกับเทคโนโลยี เพื่อสร้างความยั่งยืนและความเข้มแข็งในการบริหารจัดการน้ำระดับพื้นที่</p>
+                        <ul class="text-xs text-gray-500 space-y-2">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> แนวคิดการจัดการน้ำโดยชุมชน (CBWM)</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> ภูมิปัญญาระบบเหมืองฝายและฝายมีชีวิต</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> การสร้างเครือข่ายผู้ใช้น้ำและการจัดการข้อขัดแย้ง</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Chapter 8 -->
+                <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100 card-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-yellow-100 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <span class="text-yellow-600 font-bold text-4xl opacity-40 block mb-2">08</span>
+                        <h3 class="font-bold text-xl text-gray-800 mb-3">น้ำกับอนาคตยั่งยืนของเยาวชน</h3>
+                        <p class="text-gray-600 text-sm mb-4 font-sarabun">ส่งเสริมบทบาทเยาวชนในการเรียนรู้และมีส่วนร่วมดูแลทรัพยากรน้ำ เพื่อเตรียมความพร้อมรับมือกับวิกฤตในอนาคต</p>
+                        <ul class="text-xs text-gray-500 space-y-2">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> การเรียนรู้เรื่องน้ำและการสร้างจิตสำนึกในโรงเรียน</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> วิทยาศาสตร์พลเมือง (Citizen Science) กับการเฝ้าระวังภัย</li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-primary mt-1 mr-2"></i> การสร้างแรงบันดาลใจสู่ "นักอนุรักษ์น้ำรุ่นใหม่"</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Authors Profile -->
+    <section id="author" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="glass-panel rounded-3xl overflow-hidden shadow-xl border border-gray-200">
+                <div class="md:flex">
+                    <div class="md:w-1/3 bg-primary text-white p-10 flex flex-col justify-center items-center text-center">
+                        <div class="w-32 h-32 bg-white rounded-full flex items-center justify-center text-primary text-5xl mb-6 shadow-lg">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-1">มงคลกร ศรีวิชัย</h3>
+                        <p class="text-teal-200 text-sm">ผู้แต่ง / ผู้เรียบเรียง</p>
+                    </div>
+                    <div class="md:w-2/3 p-10 flex flex-col justify-center bg-white">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">แนะนำผู้เขียน</h2>
+                        <p class="text-gray-600 font-sarabun leading-relaxed mb-6">
+                            หนังสือเล่มนี้จัดทำขึ้นจากการรวบรวม กลั่นกรอง และเรียบเรียงองค์ความรู้ที่ผู้เขียนได้สั่งสมจากประสบการณ์ด้านการสอน การวิจัย และการทำงานร่วมกับพื้นที่จริง โดยมีความตั้งใจที่จะถ่ายทอดความรู้ด้านอุทกวิทยาซึ่งอาจดูเป็นเรื่องซับซ้อน ให้สามารถเข้าใจได้ง่ายขึ้น เหมาะสำหรับนักเรียน นิสิต นักศึกษา เยาวชน ครู อาจารย์ และบุคลากรท้องถิ่น เพื่อต่อยอดในการพัฒนาสังคมอย่างมีความรับผิดชอบ
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center text-secondary font-semibold text-sm">
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-graduation-cap mr-2 text-xl text-primary"></i>
+                                <span>วิชาการด้านอุทกวิทยา</span>
+                            </div>
+                            <div class="hidden sm:block text-gray-300">|</div>
+                            <div class="flex items-center">
+                                <i class="fa-solid fa-users mr-2 text-xl text-primary"></i>
+                                <span>การจัดการน้ำโดยชุมชน</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Bibliography & References Preview -->
+    <section class="py-20 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-6 max-w-5xl text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">ความน่าเชื่อถือทางวิชาการและมาตรฐาน</h2>
+            <p class="text-gray-600 mb-10 max-w-2xl mx-auto font-sarabun text-lg">เนื้อหาภายในเล่มได้รับการอ้างอิงจากแหล่งข้อมูลและงานวิจัยที่น่าเชื่อถือระดับชาติและนานาชาติ มากกว่า 50 รายการ เพื่อให้มั่นใจในความถูกต้องและทันสมัยของข้อมูล</p>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="px-5 py-3 bg-gray-50 text-gray-700 rounded-full text-sm font-semibold border border-gray-200 shadow-sm hover:shadow-md transition cursor-default"><i class="fa-solid fa-globe text-primary mr-2"></i>FAO</span>
+                <span class="px-5 py-3 bg-gray-50 text-gray-700 rounded-full text-sm font-semibold border border-gray-200 shadow-sm hover:shadow-md transition cursor-default"><i class="fa-solid fa-globe text-primary mr-2"></i>UNDP</span>
+                <span class="px-5 py-3 bg-gray-50 text-gray-700 rounded-full text-sm font-semibold border border-gray-200 shadow-sm hover:shadow-md transition cursor-default"><i class="fa-solid fa-globe text-primary mr-2"></i>IPCC</span>
+                <span class="px-5 py-3 bg-gray-50 text-gray-700 rounded-full text-sm font-semibold border border-gray-200 shadow-sm hover:shadow-md transition cursor-default"><i class="fa-solid fa-globe text-primary mr-2"></i>WMO</span>
+                <span class="px-5 py-3 bg-gray-50 text-gray-700 rounded-full text-sm font-semibold border border-gray-200 shadow-sm hover:shadow-md transition cursor-default"><i class="fa-solid fa-satellite text-primary mr-2"></i>GISTDA</span>
+                <span class="px-5 py-3 bg-gray-50 text-gray-700 rounded-full text-sm font-semibold border border-gray-200 shadow-sm hover:shadow-md transition cursor-default"><i class="fa-solid fa-building-columns text-primary mr-2"></i>กรมอุตุนิยมวิทยา</span>
+                <span class="px-5 py-3 bg-gray-50 text-gray-700 rounded-full text-sm font-semibold border border-gray-200 shadow-sm hover:shadow-md transition cursor-default"><i class="fa-solid fa-water text-primary mr-2"></i>กรมชลประทาน</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t-4 border-primary">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <h4 class="text-white text-xl font-bold mb-2 flex items-center justify-center md:justify-start gap-2">
+                        <i class="fa-solid fa-book-bookmark text-primary"></i> HydroBook
+                    </h4>
+                    <p class="text-sm font-sarabun">หนังสือ "อุทกวิทยากับการพัฒนาที่ยั่งยืน"</p>
+                </div>
+                
+                <div class="text-center md:text-right text-sm space-y-2 font-sarabun">
+                    <p>&copy; 2025 มงคลกร ศรีวิชัย. สงวนลิขสิทธิ์.</p>
+                    <p class="text-xs text-gray-500">
+                        ขอขอบคุณข้อมูลสนับสนุนจากโครงการวิจัย "การพัฒนาการกำกับดูแลที่ดีสำหรับการเตือนภัยน้ำท่วมล่วงหน้าในระดับตำบล"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Smooth Scrolling Script -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
